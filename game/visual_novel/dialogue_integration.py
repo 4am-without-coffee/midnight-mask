@@ -6,7 +6,7 @@ Integrates the dialogue system with ECS entities.
 from arepy.ecs import Query, With, Entities
 from arepy.engine.renderer.renderer_2d import Renderer2D
 
-from game.visual_novel.components import VNDialogue, VNCharacter
+from game.components.visual_novel import VNDialogue, VNCharacter
 from game.dialogue import DialogueSystem
 from game.visual_novel import config
 

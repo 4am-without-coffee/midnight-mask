@@ -332,11 +332,11 @@ class DialogueSystem:
         self.transition_manager.add_transition(transition)
     
     def _handle_wait(self, data: Dict):
-        """Handles waits"""
+        """Handles waits - simple wait without visual effects"""
         duration = data['duration']
         
-        # Create wait transition
-        transition = Transition(TransitionType.FADE, duration)
+        # Create wait transition (no visual effect, just waits)
+        transition = Transition(TransitionType.WAIT, duration)
         
         def on_complete():
             self.advance()

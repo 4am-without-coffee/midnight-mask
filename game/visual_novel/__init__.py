@@ -11,23 +11,17 @@ from game.visual_novel.config import (
     CLEAR_COLOR,
     ASSET_MANIFEST,
     CHARACTER_POSITIONS,
+    DEFAULT_SCRIPT_PATH,
 )
 
-from game.visual_novel.components import (
-    VNCamera,
-    VNCharacter,
-    VNBackground,
-    VNDialogue,
-    VNTransition,
+from game.visual_novel.game_state import VisualNovelState
+from game.visual_novel.effects import (
+    BounceEffect,
+    ShakeEffect,
+    PulseEffect,
+    FlashEffect,
+    EffectsManager,
 )
-
-from game.visual_novel.systems import (
-    vn_render_system,
-    vn_dialogue_update_system,
-    vn_camera_update_system,
-)
-
-from game.visual_novel.world import create_visual_novel_world
 
 __all__ = [
     # Config
@@ -38,16 +32,13 @@ __all__ = [
     "CLEAR_COLOR",
     "ASSET_MANIFEST",
     "CHARACTER_POSITIONS",
-    # Components
-    "VNCamera",
-    "VNCharacter",
-    "VNBackground",
-    "VNDialogue",
-    "VNTransition",
-    # Systems
-    "vn_render_system",
-    "vn_dialogue_update_system",
-    "vn_camera_update_system",
-    # World
-    "create_visual_novel_world",
+    "DEFAULT_SCRIPT_PATH",
+    # Game State
+    "VisualNovelState",
+    # Effects
+    "BounceEffect",
+    "ShakeEffect",
+    "PulseEffect",
+    "FlashEffect",
+    "EffectsManager",
 ]

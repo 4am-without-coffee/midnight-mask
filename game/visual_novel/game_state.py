@@ -188,31 +188,51 @@ class VisualNovelState:
             self.effects.shake.stop()
         elif effect_type == 'pulse_start':
             target = data.get('target', '')
-            # TODO: Implement pulse
-            pass
+            if target:
+                self.effects.start_character_pulse(target)
         elif effect_type == 'pulse_stop':
             target = data.get('target', '')
-            # TODO: Stop pulse
-            pass
+            if target:
+                self.effects.stop_character_pulse(target)
         elif effect_type == 'flash':
             duration = data.get('duration', 0.3)
-            color = data.get('color', '#FFFFFF')
-            # TODO: Implement flash
-            pass
+            color_str = data.get('color', '#FFFFFF')
+            # Parse hex color to RGB
+            try:
+                color_str = color_str.lstrip('#')
+                if len(color_str) == 3:
+                    color_str = ''.join([c * 2 for c in color_str])
+                r = int(color_str[0:2], 16)
+                g = int(color_str[2:4], 16)
+                b = int(color_str[4:6], 16)
+                self.effects.flash.start(color=(r, g, b, 255), duration=duration)
+            except Exception:
+                # Fallback to white flash if color parsing fails
+                self.effects.flash.start(color=(255, 255, 255, 255), duration=duration)
         
         elif effect_type == 'cinematic_start':
             # Switch to cinematic mode (centered text, black background)
             self.is_cinematic_mode = True
-            # Clear dialogue text so it doesn't show old text
+            # Clear dialogue box text completely
             self.dialogue_text.text = ""
-            self.show_cinematic_text("")
+            self.speaker_name.text = ""
+            self.speaker_name.style.visible = False
+            # Clear cinematic text initially
+            self.cinematic_text.text = ""
+            self.cinematic_container.style.visible = True
+            self.dialogue_box.style.visible = False
+            self.choice_container.style.visible = False
         
         elif effect_type == 'cinematic_end':
             # Return to normal dialogue mode
             self.is_cinematic_mode = False
-            self.hide_cinematic_text()
-            # Clear the cinematic text so it doesn't appear in dialogue box
+            # Clear cinematic text
             self.cinematic_text.text = ""
+            self.cinematic_container.style.visible = False
+            # Clear dialogue text to prevent bleeding
+            self.dialogue_text.text = ""
+            self.speaker_name.text = ""
+            self.dialogue_box.style.visible = True
 
     def _on_choice_presented(self, choices):
         """Show choice buttons"""
@@ -279,8 +299,12 @@ class VisualNovelState:
                 text = self.dialogue_system.text_renderer.transformer.get_visible_text()
                 
                 if self.is_cinematic_mode:
-                    # Update cinematic text instead of dialogue box
+                    # Cinematic mode: update centered text only
                     self.cinematic_text.text = text
+                    # Ensure dialogue box text is cleared
+                    if self.dialogue_text.text:
+                        self.dialogue_text.text = ""
+                        self.speaker_name.text = ""
                 else:
                     # Normal dialogue mode
                     if speaker:
@@ -290,6 +314,9 @@ class VisualNovelState:
                         self.speaker_name.style.visible = False
                     
                     self.dialogue_text.text = text
+                    # Ensure cinematic text is cleared
+                    if self.cinematic_text.text:
+                        self.cinematic_text.text = ""
                     
                     # Show continue indicator
                     self.continue_indicator.style.visible = (

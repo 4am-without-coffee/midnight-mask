@@ -215,11 +215,28 @@ class EffectsManager:
         if character_name in self.character_bounce:
             self.character_bounce[character_name].stop()
     
+    def start_character_pulse(self, character_name: str):
+        """Start pulse effect for a specific character"""
+        if character_name not in self.character_pulse:
+            self.character_pulse[character_name] = PulseEffect()
+        self.character_pulse[character_name].start()
+    
+    def stop_character_pulse(self, character_name: str):
+        """Stop pulse effect for a specific character"""
+        if character_name in self.character_pulse:
+            self.character_pulse[character_name].stop()
+    
     def get_character_bounce_offset(self, character_name: str, dt: float) -> float:
         """Get bounce offset for a character"""
         if character_name in self.character_bounce:
             return self.character_bounce[character_name].update(dt)
         return 0.0
+    
+    def get_character_pulse_scale(self, character_name: str, dt: float) -> float:
+        """Get pulse scale for a character"""
+        if character_name in self.character_pulse:
+            return self.character_pulse[character_name].update(dt)
+        return 1.0
     
     def start_shake(self, intensity: float = 5.0, duration: float = 0.5):
         """Start camera shake"""

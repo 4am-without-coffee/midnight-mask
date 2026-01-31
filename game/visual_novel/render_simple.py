@@ -10,6 +10,18 @@ from arepy import Color
 from game.visual_novel import config
 
 
+def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
+    """Convert hex color to RGB tuple"""
+    hex_color = hex_color.lstrip('#')
+    if len(hex_color) == 3:
+        hex_color = ''.join([c * 2 for c in hex_color])
+    return (
+        int(hex_color[0:2], 16),
+        int(hex_color[2:4], 16),
+        int(hex_color[4:6], 16)
+    )
+
+
 def render_visual_novel(
     renderer: Renderer2D,
     asset_store: AssetStore,
@@ -55,6 +67,9 @@ def render_visual_novel(
             # Add bounce effect if active
             bounce_offset = effects_manager.get_character_bounce_offset(char_name, dt)
             
+            # Apply pulse effect to scale
+            pulse_scale = effects_manager.get_character_pulse_scale(char_name, dt)
+            
             x = base_x + renderer_offset_x
             y = base_y + renderer_offset_y - bounce_offset
             
@@ -64,9 +79,9 @@ def render_visual_novel(
                 sprite_texture = asset_store.get_texture(sprite_id)
                 tex_width, tex_height = sprite_texture.get_size()
                 
-                # Calculate size
-                size_w = int(tex_width * char.position.scale)
-                size_h = int(tex_height * char.position.scale)
+                # Calculate size with pulse effect
+                size_w = int(tex_width * char.position.scale * pulse_scale)
+                size_h = int(tex_height * char.position.scale * pulse_scale)
                 
                 # Apply flips
                 src_w = -tex_width if char.flip_h else tex_width
@@ -88,8 +103,8 @@ def render_visual_novel(
             except Exception:
                 # Fallback: draw colored rectangle
                 fallback_size = 64
-                size_w = int(fallback_size * char.position.scale)
-                size_h = int(fallback_size * char.position.scale)
+                size_w = int(fallback_size * char.position.scale * pulse_scale)
+                size_h = int(fallback_size * char.position.scale * pulse_scale)
                 
                 color_map = {
                     "alice": Color(255, 150, 150, int(255 * char.position.opacity)),
@@ -118,3 +133,16 @@ def render_visual_novel(
         0.0,
         Color(255, 255, 255, 255),
     )
+    
+    # Apply flash effect on top (in screen space)
+    flash_color = effects_manager.flash.update(dt)
+    if flash_color is not None:
+        # Convert flash color to arepy Color
+        flash_arepy_color = Color(
+            flash_color[0], flash_color[1], flash_color[2], flash_color[3]
+        )
+        # Draw full-screen flash overlay
+        renderer.draw_rectangle(
+            Rect(0, 0, window_width, window_height),
+            color=flash_arepy_color,
+        )

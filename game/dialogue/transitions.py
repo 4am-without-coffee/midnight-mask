@@ -19,6 +19,7 @@ class TransitionType(Enum):
     CIRCLE_CLOSE = auto()
     PIXELATE = auto()
     BLUR = auto()
+    WAIT = auto()  # Simple wait without visual effects
 
 
 @dataclass

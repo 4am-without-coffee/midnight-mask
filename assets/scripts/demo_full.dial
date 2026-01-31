@@ -1,0 +1,151 @@
+# Sample dialogue script with ALL effects
+# This script demonstrates all available visual novel features
+
+[cinematic]
+
+Hace mucho tiempo, en una escuela muy lejana...
+
+[pause 2.0]
+
+Dos estudiantes descubrirían un secreto que cambiaría todo.
+
+[pause 2.0]
+
+[fade 2.0]
+
+[endcinematic]
+
+[scene classroom]
+[bg classroom_morning]
+[fade 1.5 #000000]
+
+[music ambient.mp3 true]
+
+[enter alice left]
+[enter bob right]
+
+# FLIP EFFECTS - Bob mira hacia el otro lado
+[flip_h bob]
+
+[bounce_start alice]
+Alice (happy): Good morning Bob! How are you doing today?
+[bounce_stop alice]
+
+[bounce_start bob]
+Bob (neutral): I'm doing well, thanks for asking! 
+[bounce_stop bob]
+
+# FLIP - Alice se da vuelta para pensar
+[flip_h alice]
+[narrate]
+Alice turns around, thinking about something important...
+[flip_h alice]
+
+[think]
+I hope today will be a good day...
+
+[speed 0.03]
+Alice (serious): I need [pause 0.5] to tell you something important.
+
+[bounce_start alice]
+Alice (nervous): I saw something strange last night...
+[bounce_stop alice]
+
+# SHAKE EFFECT - Vibración suave de cámara
+[shake 3.0 0.5]
+Alice (scared): Someone was in the school after hours!
+[shake_stop]
+
+# COLOR y STYLE - Texto rojo y shake
+[color #FF0000]
+[style shake]
+Alice: AND THEY STOLE THE EXAM ANSWERS!
+[clear]
+
+# FLASH EFFECT - Pantalla roja
+[flash 0.5 #FF0000]
+
+# BOUNCE simultáneo - Ambos saltan de sorpresa
+[bounce_start alice]
+[bounce_start bob]
+Bob (shocked): WHAT?!
+[bounce_stop bob]
+[bounce_stop alice]
+
+[choice]
+- We need to tell the principal!
+  [jump tell_principal]
+- Let's investigate ourselves
+  [jump investigate]
+- Keep it a secret
+  [jump secret]
+[endchoice]
+
+[label tell_principal]
+# SHAKE intenso pero corto
+[shake 2.0 0.3]
+Alice: You're right! Let's go right now!
+[shake_stop]
+[bounce_start alice]
+[bounce_start bob]
+[exit alice]
+[exit bob]
+[jump ending]
+
+[label investigate]
+[bounce_start alice]
+Alice: Okay, but we need to be careful...
+[bounce_stop alice]
+
+# PULSE EFFECT - Alice pulsa mientras da instrucciones
+[pulse_start alice]
+Alice: Meet me after school near the library.
+[pulse_stop alice]
+
+# FLIP - Bob se da vuelta para irse
+[flip_h bob]
+[exit alice]
+[exit bob]
+[jump ending]
+
+[label secret]
+# SHAKE muy intenso - Alice se enoja mucho
+[shake 5.0 1.0]
+Alice: Are you crazy?! This is serious!
+[shake_stop]
+
+[bounce_start alice]
+Alice: I can't believe you said that!
+[bounce_stop alice]
+
+# FLIP - Alice se da vuelta enfadada y se va
+[flip_h alice]
+[exit alice]
+[jump ending]
+
+[label ending]
+# TRANSICIONES
+[slide left 1.0]
+[scene hallway]
+[bg hallway_afternoon]
+
+[sfx door_open.wav]
+
+# FLASH blanco al cambiar de escena
+[flash 0.3 #FFFFFF]
+
+[fade 2.0]
+[scene ending]
+[bg sunset]
+
+[narrate]
+And so, the mystery of the stolen exam answers began...
+
+# FLASH dorado para el final
+[flash 1.0 #FFD700]
+
+[fade 3.0 #000000]
+
+[wait 3.0]
+
+[stopmusic]

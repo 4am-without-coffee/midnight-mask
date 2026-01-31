@@ -8,7 +8,7 @@ from arepy.engine.renderer.renderer_2d import Renderer2D, Rect
 from arepy.asset_store import AssetStore
 from arepy import Color
 
-from game.visual_novel.components import (
+from game.components.visual_novel import (
     VNCamera, VNCharacter, VNBackground, VNDialogue, VNEffects
 )
 from game.visual_novel import config
