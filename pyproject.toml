@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=72"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game"
+description = "A visual novel about mask"
+authors = [{ name = "Abrahan Gil", email = "scr44gr@protonmail.com" }]
+license = { file = "LICENSE" }
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    'Development Status :: 3 - Alpha',
+    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+    'Operating System :: Microsoft :: Windows',
+    'Operating System :: POSIX :: Linux',
+    'Operating System :: MacOS :: MacOS X',
+]
+keywords = ['visual novel', 'mask', 'game', 'python']
+requires-python = ">=3.10"
+dependencies = ["arepy==0.4.7", "websockets>=15.0.1"]
+dynamic = ['version']
+readme = "README.md"
+
+[project.optional-dependencies]
+imgui = ["imgui-bundle==1.6.0", "moderngl==5.12.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["game", "game.*"]
+[tool.setuptools.dynamic]
+version = { attr = "game.__version__" }
