@@ -24,6 +24,21 @@ from game.components.visual_novel import (
     VNTransition,
 )
 
+from game.components.animation import (
+    SpriteAnimation,
+)
+
+from game.components.highlight import (
+    Highlightable,
+    Clickable,
+    Player,
+)
+
+from game.components.shadow import (
+    Shadow,
+    draw_shadow,
+)
+
 __all__ = [
     "Component",
     # Legacy dialogue components
@@ -42,4 +57,13 @@ __all__ = [
     "VNEffects",
     "VNDialogue",
     "VNTransition",
+    # Animation
+    "SpriteAnimation",
+    # Highlight
+    "Highlightable",
+    "Clickable",
+    "Player",
+    # Shadow
+    "Shadow",
+    "draw_shadow",
 ]

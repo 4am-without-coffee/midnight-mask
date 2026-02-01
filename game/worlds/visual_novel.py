@@ -1,6 +1,9 @@
 """
 Visual Novel World Setup
 Handles world creation and system registration for the visual novel.
+
+NOTE: This file is kept for compatibility but the main game uses 
+VisualNovelState from game.visual_novel.game_state instead.
 """
 
 from arepy import ArepyEngine, SystemPipeline
@@ -22,8 +25,7 @@ from game.asset_registry import register_assets
 
 
 def create_visual_novel_world(
-    game: ArepyEngine,
-    script_path: str | None = None
+    game: ArepyEngine, script_path: str | None = None
 ) -> tuple[World, DialogueSystem]:
     """
     Create and configure the visual novel world.
@@ -52,17 +54,17 @@ def create_visual_novel_world(
 
     # Create dialogue system
     dialogue_system = DialogueSystem(config.GAME_WIDTH, config.GAME_HEIGHT)
-    
+
     # Load script from file or use default
     if script_path:
-        with open(script_path, 'r', encoding='utf-8') as f:
+        with open(script_path, "r", encoding="utf-8") as f:
             script_content = f.read()
         dialogue_system.load_script(script_content)
     else:
         # Load default demo script
         default_script_path = f"{config.ASSET_PATH}/scripts/demo_full.dial"
         try:
-            with open(default_script_path, 'r', encoding='utf-8') as f:
+            with open(default_script_path, "r", encoding="utf-8") as f:
                 script_content = f.read()
             dialogue_system.load_script(script_content)
         except FileNotFoundError:

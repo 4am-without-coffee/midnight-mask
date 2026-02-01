@@ -15,12 +15,23 @@ class BounceEffect:
     is_active: bool = False
     intensity: float = 3.0  # Pixels to bounce (slightly higher for visibility)
     speed: float = 2.0      # Bounces per second - slower for smoother effect
+    duration: float = 0.0   # 0 = infinite (until bounce_stop), >0 = auto-stop after seconds
     time: float = 0.0
+    elapsed: float = 0.0
     
-    def start(self):
-        """Start the bounce effect"""
+    def start(self, duration: Optional[float] = None):
+        """Start the bounce effect
+        
+        Args:
+            duration: Seconds to auto-stop (None or 0 = infinite)
+        """
         self.is_active = True
         self.time = 0.0
+        self.elapsed = 0.0
+        if duration is not None and duration > 0:
+            self.duration = duration
+        else:
+            self.duration = 0.0  # Infinite
     
     def stop(self):
         """Stop the bounce effect"""
@@ -37,6 +48,13 @@ class BounceEffect:
             return 0.0
         
         self.time += dt
+        
+        # Auto-stop after duration (if duration > 0)
+        if self.duration > 0:
+            self.elapsed += dt
+            if self.elapsed >= self.duration:
+                self.stop()
+                return 0.0
         
         # Sine wave bounce
         bounce = math.sin(self.time * self.speed * 2 * math.pi)
@@ -117,12 +135,21 @@ class PulseEffect:
     base_scale: float = 1.0
     pulse_amount: float = 0.1
     speed: float = 5.0
+    duration: float = 1.0  # Auto-stop after this many seconds (0 = infinite)
     time: float = 0.0
+    elapsed: float = 0.0
     
-    def start(self):
-        """Start pulse effect"""
+    def start(self, duration: Optional[float] = None):
+        """Start pulse effect
+        
+        Args:
+            duration: Seconds to auto-stop (None = use default)
+        """
         self.is_active = True
         self.time = 0.0
+        self.elapsed = 0.0
+        if duration is not None:
+            self.duration = duration
     
     def stop(self):
         """Stop pulse effect"""
@@ -139,6 +166,12 @@ class PulseEffect:
             return self.base_scale
         
         self.time += dt
+        self.elapsed += dt
+        
+        # Auto-stop after duration (if duration > 0)
+        if self.duration > 0 and self.elapsed >= self.duration:
+            self.stop()
+            return self.base_scale
         
         # Sine wave pulse
         pulse = math.sin(self.time * self.speed * 2 * math.pi)
@@ -204,22 +237,32 @@ class EffectsManager:
     character_bounce: dict[str, BounceEffect] = field(default_factory=dict)
     character_pulse: dict[str, PulseEffect] = field(default_factory=dict)
     
-    def start_character_bounce(self, character_name: str):
-        """Start bounce effect for a specific character"""
+    def start_character_bounce(self, character_name: str, duration: Optional[float] = None):
+        """Start bounce effect for a specific character
+        
+        Args:
+            character_name: Name of the character
+            duration: Seconds to auto-stop (None = infinite)
+        """
         if character_name not in self.character_bounce:
             self.character_bounce[character_name] = BounceEffect()
-        self.character_bounce[character_name].start()
+        self.character_bounce[character_name].start(duration=duration)
     
     def stop_character_bounce(self, character_name: str):
         """Stop bounce effect for a specific character"""
         if character_name in self.character_bounce:
             self.character_bounce[character_name].stop()
     
-    def start_character_pulse(self, character_name: str):
-        """Start pulse effect for a specific character"""
+    def start_character_pulse(self, character_name: str, duration: Optional[float] = None):
+        """Start pulse effect for a specific character
+        
+        Args:
+            character_name: Name of the character
+            duration: Seconds to auto-stop (None = use default from PulseEffect)
+        """
         if character_name not in self.character_pulse:
             self.character_pulse[character_name] = PulseEffect()
-        self.character_pulse[character_name].start()
+        self.character_pulse[character_name].start(duration=duration)
     
     def stop_character_pulse(self, character_name: str):
         """Stop pulse effect for a specific character"""

@@ -336,3 +336,54 @@ class NoOpCommand(DialogueCommand):
     
     def is_blocking(self) -> bool:
         return False
+
+
+class AnimateCommand(DialogueCommand):
+    """Command to configure and start sprite animation"""
+    
+    def __init__(self, name: str, frame_width: int, frame_height: int, 
+                 total_frames: int, frame_duration: float = 0.1, loop: bool = True):
+        self.name = name
+        self.frame_width = frame_width
+        self.frame_height = frame_height
+        self.total_frames = total_frames
+        self.frame_duration = frame_duration
+        self.loop = loop
+        self.executed = False
+    
+    def execute(self, context: DialogueContext) -> bool:
+        if not self.executed:
+            char = context.scene_manager.get_character(self.name)
+            if char:
+                char.set_animation(
+                    frame_width=self.frame_width,
+                    frame_height=self.frame_height,
+                    total_frames=self.total_frames,
+                    frame_duration=self.frame_duration,
+                    loop=self.loop
+                )
+                char.start_animation()
+            self.executed = True
+        return True
+    
+    def is_blocking(self) -> bool:
+        return False
+
+
+class StopAnimateCommand(DialogueCommand):
+    """Command to stop sprite animation"""
+    
+    def __init__(self, name: str):
+        self.name = name
+        self.executed = False
+    
+    def execute(self, context: DialogueContext) -> bool:
+        if not self.executed:
+            char = context.scene_manager.get_character(self.name)
+            if char:
+                char.stop_animation()
+            self.executed = True
+        return True
+    
+    def is_blocking(self) -> bool:
+        return False

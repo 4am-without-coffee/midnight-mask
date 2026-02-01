@@ -43,6 +43,16 @@ class SceneCharacter:
     flip_h: bool = False  # Horizontal flip
     flip_w: bool = False  # Vertical flip
     
+    # Sprite animation state (optional)
+    frame_width: int = 0           # Width of a single frame (0 = use full texture)
+    frame_height: int = 0          # Height of a single frame (0 = use full texture)
+    current_frame: int = 0         # Current animation frame
+    total_frames: int = 1          # Total number of frames
+    animation_timer: float = 0.0   # Time accumulator for animation
+    frame_duration: float = 0.1    # Seconds per frame
+    is_animating: bool = False     # Whether animation is playing
+    loop_animation: bool = True    # Whether to loop the animation
+    
     def set_emotion(self, emotion: str):
         """Changes the character's emotion"""
         self.emotion = emotion
@@ -112,6 +122,50 @@ class SceneCharacter:
                 pos.target_opacity = None
             else:
                 pos.opacity += diff * speed
+        
+        # Update sprite animation
+        if self.is_animating and self.total_frames > 1:
+            self.animation_timer += dt
+            if self.animation_timer >= self.frame_duration:
+                frames_to_advance = int(self.animation_timer / self.frame_duration)
+                self.animation_timer -= self.frame_duration * frames_to_advance
+                
+                self.current_frame += frames_to_advance
+                
+                if self.current_frame >= self.total_frames:
+                    if self.loop_animation:
+                        self.current_frame = self.current_frame % self.total_frames
+                    else:
+                        self.current_frame = self.total_frames - 1
+                        self.is_animating = False
+    
+    def start_animation(self):
+        """Start sprite animation"""
+        self.is_animating = True
+    
+    def stop_animation(self):
+        """Stop sprite animation"""
+        self.is_animating = False
+        self.current_frame = 0
+        self.animation_timer = 0.0
+    
+    def set_animation(self, frame_width: int, frame_height: int, total_frames: int, 
+                     frame_duration: float = 0.1, loop: bool = True):
+        """Configure sprite animation"""
+        self.frame_width = frame_width
+        self.frame_height = frame_height
+        self.total_frames = total_frames
+        self.frame_duration = frame_duration
+        self.loop_animation = loop
+        self.current_frame = 0
+        self.animation_timer = 0.0
+    
+    def get_source_rect(self) -> Optional[Tuple[int, int, int, int]]:
+        """Get source rectangle for current animation frame"""
+        if self.frame_width > 0 and self.frame_height > 0 and self.total_frames > 1:
+            x = self.current_frame * self.frame_width
+            return (x, 0, self.frame_width, self.frame_height)
+        return None
 
 
 @dataclass
@@ -121,6 +175,16 @@ class SceneBackground:
     parallax_factor: float = 0.0  # 0.0 = static, 1.0 = follows camera
     scroll_x: float = 0.0
     scroll_y: float = 0.0
+    flip_h: bool = False  # Horizontal flip
+    flip_w: bool = False  # Vertical flip
+    
+    def set_flip_h(self, flip: bool = True):
+        """Sets horizontal flip"""
+        self.flip_h = flip
+    
+    def set_flip_w(self, flip: bool = True):
+        """Sets vertical flip"""
+        self.flip_w = flip
 
 
 @dataclass
@@ -297,6 +361,16 @@ class SceneManager:
         char = self.current_scene.get_character(name)
         if char:
             char.set_flip_w(flip)
+
+    def flip_background_h(self, flip: bool = True):
+        """Flip background horizontally"""
+        if self.current_scene and self.current_scene.background:
+            self.current_scene.background.set_flip_h(flip)
+
+    def flip_background_w(self, flip: bool = True):
+        """Flip background vertically"""
+        if self.current_scene and self.current_scene.background:
+            self.current_scene.background.set_flip_w(flip)
 
     def update(self, dt: float):
         """Updates the current scene"""

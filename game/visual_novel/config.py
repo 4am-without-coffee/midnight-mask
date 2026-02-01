@@ -14,7 +14,7 @@ WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
 
 # Clear color
-CLEAR_COLOR = Color(25, 25, 35, 255)
+CLEAR_COLOR = Color(0, 0, 0, 255)
 
 # Asset paths
 ASSET_PATH = "assets"
@@ -27,44 +27,50 @@ CAMERA_ZOOM = 1.0
 
 # Dialogue settings
 DIALOGUE_TEXT_SPEED = 0.03
-DIALOGUE_BOX_HEIGHT = 160
-DIALOGUE_PADDING = 16
-DIALOGUE_MARGIN = 16
-DIALOGUE_BORDER_RADIUS = 8
+DIALOGUE_BOX_HEIGHT = 60
+DIALOGUE_PADDING = 8
+DIALOGUE_MARGIN = 6
+DIALOGUE_BORDER_RADIUS = 25
+DIALOGUE_LINE_SPACING = 8  # Extra spacing between lines
 
-# Font sizes
-SPEAKER_NAME_SIZE = 24
-DIALOGUE_TEXT_SIZE = 20
+# Font sizes (smaller for pixel font)
+SPEAKER_NAME_SIZE = 14
+DIALOGUE_TEXT_SIZE = 10
+CHOICE_TEXT_SIZE = 8
 
 # Choice button settings
-CHOICE_BUTTON_WIDTH = 280
-CHOICE_BUTTON_HEIGHT = 45
-CHOICE_BUTTON_MARGIN = 8
-CHOICE_BUTTON_BORDER_RADIUS = 12
+CHOICE_BUTTON_WIDTH = 200
+CHOICE_BUTTON_HEIGHT = 28
+CHOICE_BUTTON_MARGIN = 24
+CHOICE_BUTTON_BORDER_RADIUS = 4
 
-# Color Palette - Visual Novel Style
+# Color Palette - Modern Visual Novel Style
 COLORS = {
     # Primary colors
-    "primary": (100, 120, 200, 255),  # Soft blue-purple
-    "primary_hover": (130, 150, 230, 255),  # Lighter on hover
-    "primary_active": (80, 100, 180, 255),  # Darker when pressed
-    # Background colors
-    "bg_dark": (20, 20, 30, 240),  # Semi-transparent dark
-    "bg_dialogue": (15, 15, 25, 220),  # Dialogue box background
-    "bg_choice": (30, 30, 45, 200),  # Choice button background
-    "bg_choice_hover": (45, 45, 65, 220),  # Choice button hover
+    "primary": (90, 100, 160, 255),  # Muted blue-purple
+    "primary_hover": (110, 120, 180, 255),  # Lighter on hover
+    "primary_active": (70, 80, 140, 255),  # Darker when pressed
+    # Background colors - more transparent, elegant
+    "bg_dark": (10, 10, 18, 230),  # Very dark, semi-transparent
+    "bg_dialogue": (12, 12, 20, 210),  # Dialogue box - dark with transparency
+    "bg_choice": (25, 28, 40, 240),  # Choice button - slightly lighter
+    "bg_choice_hover": (40, 45, 65, 250),  # Choice button hover - brighter
     # Text colors
-    "text_primary": (255, 255, 255, 255),  # White
-    "text_secondary": (200, 200, 220, 255),  # Light gray
-    "text_accent": (255, 200, 100, 255),  # Gold/Yellow for names
-    "text_shortcut": (150, 200, 255, 255),  # Light blue for shortcuts
+    "text_primary": (240, 240, 245, 255),  # Soft white (less harsh)
+    "text_secondary": (180, 180, 200, 255),  # Muted gray
+    "text_accent": (255, 210, 120, 255),  # Warm gold for speaker names
+    "text_shortcut": (130, 170, 220, 255),  # Soft blue for shortcuts
     # Accent colors
-    "accent_gold": (255, 200, 80, 255),
-    "accent_purple": (180, 100, 200, 255),
-    "accent_blue": (100, 150, 255, 255),
+    "accent_gold": (255, 200, 100, 255),
+    "accent_purple": (160, 120, 200, 255),
+    "accent_blue": (100, 140, 220, 255),
+    # Border colors
+    "border_dialogue": (60, 65, 90, 180),  # Subtle border for dialogue box
+    "border_choice": (80, 90, 130, 200),  # Border for choice buttons
+    "border_choice_hover": (120, 140, 200, 255),  # Highlighted border on hover
     # Effects
-    "shadow": (0, 0, 0, 100),
-    "glow": (100, 150, 255, 50),
+    "shadow": (0, 0, 0, 120),
+    "glow": (100, 150, 255, 40),
 }
 
 # Character positions (normalized 0.0-1.0)
@@ -88,16 +94,47 @@ DEFAULT_SCRIPT_PATH = f"{ASSET_PATH}/scripts/demo_full.dial"
 # Asset manifest
 ASSET_MANIFEST = {
     "sprites": {
-        "alice": f"{SPRITE_PATH}/female_character_test.png",
-        "bob": f"{SPRITE_PATH}/female_character_test.png",  # Using same for now
+        "alice": f"{SPRITE_PATH}/female_character_sheet.png",
+        "bob": f"{SPRITE_PATH}/female_character_test.png",
+        "abby_walk": f"{SPRITE_PATH}/abby_walk.png",  # Player sprite (42x99, 4 frames)
+        "abby_idle": f"{SPRITE_PATH}/abby_idle.png",  # Abby idle sprite (42x99, 4 frames)
+        "abby_dialogue": f"{SPRITE_PATH}/abby_dialogue.png",  # Abby dialogue sprite (80x132, 2 frames, mask on frame 0)
+        "abby_front": f"{SPRITE_PATH}/abby_front.png",  # Abby front idle (80x132)
+        "homeless": f"{SPRITE_PATH}/homeless_sheet.png",  # NPC sprite (75x75, 4 frames)
+        "homeless_dialogue": f"{SPRITE_PATH}/homeless_dialogue_sheet.png",  # Dialogue sprite (86x120, 2 frames, mask on frame 0)
+        "tomas": f"{SPRITE_PATH}/homeless_dialogue_sheet.png",  # Tomas uses homeless dialogue sprite (with mask - frame 0)
     },
     "backgrounds": {
-        "classroom_morning": "classroom_morning",
+        "classroom_morning": f"{BACKGROUND_PATH}/train.png",
+        "main-ui": f"{BACKGROUND_PATH}/hand-with-letter.png",
         "hallway_afternoon": "hallway_afternoon",
         "sunset": "sunset",
+        "train": f"{BACKGROUND_PATH}/barcelona-street.png",
+        "airport_day": f"{BACKGROUND_PATH}/airport.png",
     },
     "audio": {
-        "ambient": "ambient.mp3",
-        "door_open": "door_open.wav",
+        # Music
+        "arabesque": f"{ASSET_PATH}/sounds/music/debussy-arabesque-no-1.ogg",
+        # Environment/Ambience
+        "rain": f"{ASSET_PATH}/sounds/enviroment/rain.wav",
+        "city": f"{ASSET_PATH}/sounds/enviroment/city.mp3",
+        "city_busy": f"{ASSET_PATH}/sounds/enviroment/city_busy.mp3",
+        "space_ambience": f"{ASSET_PATH}/sounds/enviroment/space_ambience.mp3",
+        # Character sounds
+        "breathing_slow": f"{ASSET_PATH}/sounds/enviroment/breathing_slow.mp3",
+        "breathing_fast": f"{ASSET_PATH}/sounds/enviroment/breathing_fast.mp3",
+        "breathing_deep": f"{ASSET_PATH}/sounds/enviroment/breathing_deep.mp3",
+        "crying": f"{ASSET_PATH}/sounds/enviroment/crying.mp3",
+        "crying_soft": f"{ASSET_PATH}/sounds/enviroment/crying_soft.mp3",
+        "heartbeat": f"{ASSET_PATH}/sounds/enviroment/heartbeat.mp3",
+        "heartbeat_fast": f"{ASSET_PATH}/sounds/enviroment/heartbeat_fast.mp3",
+        # Phone sounds
+        "phone_vibrate": f"{ASSET_PATH}/sounds/enviroment/phone_vibrate.mp3",
+        "phone_call": f"{ASSET_PATH}/sounds/enviroment/phone_call.mp3",
+        "notification": f"{ASSET_PATH}/sounds/enviroment/notification.mp3",
+        # Object/Action sounds
+        "clock_tick": f"{ASSET_PATH}/sounds/enviroment/clock_tick.mp3",
+        "footsteps": f"{ASSET_PATH}/sounds/enviroment/footsteps.mp3",
+        "airplane": f"{ASSET_PATH}/sounds/enviroment/airplane.mp3",
     },
 }

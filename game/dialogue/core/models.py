@@ -7,7 +7,7 @@ class TokenType(Enum):
     # Scene commands
     SCENE_CHANGE = auto()
     BACKGROUND = auto()
-    
+
     # Characters
     CHARACTER_ENTER = auto()
     CHARACTER_EXIT = auto()
@@ -16,58 +16,78 @@ class TokenType(Enum):
     CHARACTER_FLIP_W = auto()
     CHARACTER_BOUNCE_START = auto()
     CHARACTER_BOUNCE_STOP = auto()
-    
+
     # Effects
     SHAKE_CAMERA = auto()
     SHAKE_STOP = auto()
     PULSE_START = auto()
     PULSE_STOP = auto()
     FLASH_SCREEN = auto()
-    
+
+    # Sprite Animation
+    ANIMATE = auto()
+    STOP_ANIMATE = auto()
+
+    # Background
+    BG_FLIP_H = auto()
+    BG_FLIP_W = auto()
+
+    # Camera
+    CAMERA_MOVE = auto()
+    CAMERA_ZOOM = auto()
+    CAMERA_RESET = auto()
+
+    # Shaders
+    SHADER_LOAD = auto()
+    SHADER_OFF = auto()
+    SHADER_SET = auto()
+
     # Dialogue
     DIALOGUE = auto()
     NARRATION = auto()
     THOUGHT = auto()
-    
+
     # Text effects
     TEXT_SPEED = auto()
     TEXT_PAUSE = auto()
     TEXT_COLOR = auto()
     TEXT_STYLE = auto()
     TEXT_CLEAR = auto()
-    
+
     # Transitions
     TRANSITION_FADE = auto()
     TRANSITION_SLIDE = auto()
     TRANSITION_FLASH = auto()
     TRANSITION_WAIT = auto()
-    
+
     # Choices
     CHOICE_START = auto()
     CHOICE_OPTION = auto()
     CHOICE_END = auto()
-    
+
     # Audio
     MUSIC_PLAY = auto()
     MUSIC_STOP = auto()
     SOUND_PLAY = auto()
-    
+
     # Variables
     VARIABLE_SET = auto()
+    VARIABLE_GET = auto()
     VARIABLE_IF = auto()
     VARIABLE_ELSE = auto()
     VARIABLE_ENDIF = auto()
-    
+
     # Others
     LABEL = auto()
     JUMP = auto()
+    MINIGAME = auto()
     COMMENT = auto()
     NEWLINE = auto()
-    
+
     # Cinematic text (centered, full screen)
     CINEMATIC_START = auto()
     CINEMATIC_END = auto()
-    
+
     # Plain text
     TEXT = auto()
     EOF = auto()

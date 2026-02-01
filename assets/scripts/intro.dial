@@ -1,0 +1,71 @@
+# ============================================
+# INTRODUCTION - Before I Leave
+# ============================================
+
+
+[cinematic]
+[fade 1.0 #000000]
+[pause 2.0]
+
+I never thought I'd end up talking to a stranger.
+
+[pause 2.5]
+
+But when they don't know who you are...
+
+[pause 2.0]
+
+they don't ask you to be strong.
+
+[pause 3.0]
+
+[fade 1.5 #000000]
+
+[endcinematic]
+
+[scene barcelona_walk]
+[bg barcelona_day]
+[fade 2.0]
+
+[enter abby_front center]
+[pause 0.5]
+
+[bounce_start abby_front 1.5]
+[think]
+My name is Abby. I'm twenty-five.
+[bounce_stop abby_front]
+
+[pause 1.5]
+
+[shake 2.0 0.3]
+[think]
+I lost someone close to me.
+[shake_stop]
+
+[pause 2.0]
+
+[think]
+The city never changes. Same bars. Same rush.
+
+[pause 1.5]
+
+[bounce_start abby_front 1.5]
+[think]
+But I did. And no one noticed.
+[bounce_stop abby_front]
+
+[pause 1.5]
+
+[think]
+Maybe that's what hurts the most.
+
+[pause 2.0]
+
+[fade 0.5 #000000]
+
+[think]
+I should keep moving.
+
+[pause 1.0]
+
+# End of intro - returns to exploration mode

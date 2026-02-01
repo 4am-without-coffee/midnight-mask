@@ -1,0 +1,357 @@
+# ============================================
+# DIALOGUE WITH TOMAS AND CONTINUATION
+# ============================================
+
+[scene tomas_dialogue]
+[bg train]
+[fade 1.0]
+
+# Characters enter with dramatic timing
+[enter abby_dialogue left]
+[pause 0.3]
+[enter tomas right]
+[pause 0.5]
+
+# Tomas dialogue - mysterious entrance
+[bounce_start tomas 2.5]
+Tomas (neutral): You walk like you're carrying something you don't want.
+[bounce_stop tomas]
+
+[bounce_start abby_dialogue 1.0]
+Abby (confused): Excuse me?
+[bounce_stop abby_dialogue]
+
+[bounce_start tomas 2.0]
+[shake 1.5 0.2]
+Tomas (serious): It's not your bag that weighs you down.
+[shake_stop]
+Tomas: It's what you refuse to face. Your fears... your memories... your pain.
+[bounce_stop tomas]
+
+[pause 0.5]
+[think]
+How could he know that...?
+
+[bounce_start abby_dialogue 1.5]
+Abby (firm): I'm not leaving because I'm a coward.
+[bounce_stop abby_dialogue]
+
+Tomas: No one ever does. We run from what hurts. From what scares us. 
+Tomas: Every choice you avoid leaves you a little more alone.
+[shake_stop]
+
+[think]
+I should go...
+but he speaks like he knows me.
+[bounce_start tomas 3.0]
+Tomas: We all wear masks. Some give relief today and leave you empty tomorrow.
+Tomas: Others hurt today and save you later.
+[bounce_stop tomas]
+[bounce_start tomas 1.5]
+Tomas: No one ever does. We run from what hurts. From what scares us.
+Tomas: Every choice you avoid leaves you a little more alone.
+[bounce_stop tomas]
+
+[bounce_start abby_dialogue 0.5]
+Abby: Masks?
+[bounce_stop abby_dialogue]
+
+[bounce_start tomas 2.5]
+Tomas: Every time you choose, you pick one. 
+Tomas: Time reveals which one you're wearing.
+Tomas: Keep walking. 
+Tomas: Watch. 
+Tomas: You'll learn to recognize them... and maybe, to take them off.
+[bounce_stop tomas]
+
+[fade 0.5]
+[exit tomas]
+
+[narrate]
+Tomas walks away, leaving you with his words...
+
+[pause 1.5]
+
+[think]
+That's it.
+Sent.
+Between what I feel...
+and what I dared to say.
+
+# ============================================
+# SCENE 4 - MOM'S MESSAGE
+# ============================================
+[label phone_message]
+
+[scene phone]
+[bg street_overlay]
+[slide left 0.8]
+
+[sfx phone_vibrate.mp3]
+[shake 1.0 0.3]
+
+[narrate]
+MESSAGE - MOM
+"Abby...
+Are you sure about this?
+You don't have to run away to start over."
+
+[pause 0.5]
+
+[think]
+I know she means well...
+but I don't need more pressure right now.
+
+[choice]
+- I'm not sure... it hurts too much.
+  [set told_truth true]
+  [jump after_message]
+- Yes, I'm fine. I know what I'm doing.
+  [set told_truth false]
+  [jump after_message]
+[endchoice]
+
+# ============================================
+# SCENE 5
+# ============================================
+[label after_message]
+
+[scene street]
+[bg barcelona_day]
+[fade 1.0]
+
+[think]
+That's it.
+Sent.
+Between what I feel...
+and what I dared to say.
+
+[pause 1.0]
+
+# ============================================
+# SCENE 6 - STRANGER
+# ============================================
+
+[scene crossroad]
+[bg crossroad_day]
+[slide right 0.8]
+
+[enter stranger right]
+[pause 0.3]
+
+[bounce_start stranger 2.0]
+Stranger (nervous): Excuse me...
+Stranger: do you know how to get to the station?
+[bounce_stop stranger]
+
+[think]
+Of course I know.
+I'm heading there...
+but I don't want company right now.
+
+[narrate]
+You give him quick directions. He nods and walks away.
+
+# ============================================
+# SCENE 7 - BUS STOP
+# ============================================
+[label bus_stop]
+
+[scene bus_stop]
+[bg bus_stop_sunset]
+[fade 1.5]
+
+[narrate]
+The afternoon fades into evening.
+You wait at the bus stop, watching the sunset paint the sky in shades of orange and purple.
+The station is close now... just one ride away.
+
+[pause 1.0]
+
+[pause 0.5]
+
+[think]
+I could call mom...
+ask her to take me to the airport.
+
+[pause 1.0]
+
+[shake 1.5 0.2]
+[think]
+But if I call...
+I have to tell the truth.
+[shake_stop]
+
+[pause 1.0]
+
+[think]
+Or I can stay here.
+Keep functioning.
+Pretending is exhausting...
+but it's a familiar kind of tired.
+
+[choice timer=5.0]
+- Call mom. I can't do this alone.
+  [jump call_mom]
+- Keep pretending.
+  [jump wait_driver]
+[endchoice]
+
+# ============================================
+# SCENE 7A - PHONE CALL
+# ============================================
+[label call_mom]
+
+[scene phone]
+[bg street_overlay]
+[flash 0.3 #FFFFFF]
+
+[narrate]
+You dial the number. Every tone feels like a heavy heartbeat.
+[minigame conversation difficulty=STRESSFUL success=mom_success failure=mom_failure]
+
+[label mom_success]
+[if told_truth]
+    Mom: Honey? I was waiting for your call. I had a feeling...
+    Abby: Mom... I'm at the station. I can't keep pretending.
+    Mom (soft): I know, Abby. I heard it in your message. It's okay. 
+    Mom: It's okay not to handle everything. Breathe... I'm with you.
+    Mom: I'm coming to pick you up. No more running from yourself.
+    [set outcome airport]
+    [jump airport]
+[else]
+    Mom: Abby? Is everything alright? 
+    Abby: Mom, I... I lied before. I'm not fine. I'm at the station.
+    Mom (surprised): The station? Why didn't you say so?
+    Abby: I was scared. But I don't want to be alone anymore.
+    Mom (tenderly): I'm so glad you found the courage to speak. Stay there. I'm on my way.
+    [set outcome airport]
+    [jump airport]
+[endif]
+
+[label mom_failure]
+[if told_truth]
+    Mom: ...Abby? Is that you? I can barely hear you.
+    Abby: Mom... I...
+    [narrate]
+    The words get stuck. Sensory overload. The station noise is too much.
+    Abby: Nothing. Never mind. I have to go.
+    Mom (cold): If you say so. I'm busy, Abby. Don't call me just to stay silent.
+    [jump wait_driver]
+[else]
+    Mom: Yes, Abby? What now?
+    Abby: I... just wanted to say I'm fine. Everything is fine.
+    Mom (exhausted): You keep saying that. Goodnight, Abby. 
+    [jump wait_driver]
+[endif]
+
+# ============================================
+# SCENE 7B - WAITING
+# ============================================
+[label wait_driver]
+
+[fade 1.0]
+
+[if helped_stranger]
+[set outcome airport]
+[jump airport]
+[else]
+[set outcome return]
+[jump return_corner]
+[endif]
+
+# ============================================
+# SCENE 8A - AIRPORT
+# ============================================
+[label airport]
+
+[scene airport]
+[bg airport_day]
+[fade 2.0]
+
+[pause 0.5]
+[flash 0.5 #FFFFFF]
+
+[narrate]
+Abby pulls an envelope from her pocket.
+
+[pause 0.5]
+
+[narrate]
+"LETTER"
+
+[pause 0.5]
+
+[think]
+Wounded, yes.
+But honest with myself.
+That's enough for today.
+
+[jump ending]
+
+# ============================================
+# SCENE 8B - TOMAS FINAL
+# ============================================
+[label return_corner]
+
+[scene corner_night]
+[bg street_corner_night]
+[fade 1.5]
+
+[pause 0.5]
+[enter tomas center]
+
+[bounce_start tomas 1.5]
+Tomas: You came back.
+[bounce_stop tomas]
+
+[bounce_start abby_dialogue 1.0]
+Abby: I guess I did.
+[bounce_stop abby_dialogue]
+
+[bounce_start tomas 1.0]
+Tomas: Masks weigh more when they no longer protect you.
+[bounce_stop tomas]
+
+[shake 1.5 0.2]
+[think]
+Not every story ends with a flight.
+[shake_stop]
+
+[jump ending]
+
+# ============================================
+# SCENE 9 - CLOSING
+# ============================================
+[label ending]
+
+[scene ending]
+[bg black]
+[fade 2.0 #000000]
+
+[pause 1.0]
+
+[if outcome == airport]
+[flash 0.8 #FFD700]
+[narrate]
+WALKING WITH THE TRUTH
+[else]
+[flash 0.8 #4444AA]
+[narrate]
+THE MASK THAT ISOLATES YOU
+[endif]
+
+[fade 3.0 #000000]
+[stopmusic]
+
+[pause 2.0]
+
+[narrate]
+THE END
+
+[pause 1.5]
+
+[narrate]
+Thank you for playing Before I Leave
+
+[fade 2.0 #000000]

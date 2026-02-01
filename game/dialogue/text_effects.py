@@ -443,8 +443,8 @@ class DialogueTextRenderer:
         """Updates the text state"""
         self.transformer.update(dt)
         
-        # Check if finished typing
-        if not self.transformer.is_typing:
+        # Check if finished typing (but not during a pause)
+        if not self.transformer.is_typing and self.transformer.current_pause is None:
             self.is_waiting_for_input = True
     
     def on_input(self) -> bool:
