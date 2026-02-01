@@ -141,8 +141,8 @@ class VisualNovelState:
         # Assemble dialogue box
         self.dialogue_box.add_child(self.speaker_name)
         self.dialogue_box.add_child(
-            Node(style=Style(height=Unit.px(4)))
-        )  # Smaller spacing for pixel font
+            Node(style=Style(height=Unit.px(12)))
+        )  # Increased spacing between speaker and text
         self.dialogue_box.add_child(self.dialogue_text)
         self.dialogue_box.add_child(self.continue_indicator)
 
@@ -171,7 +171,7 @@ class VisualNovelState:
                 flex_direction=FlexDirection.ROW,
                 justify_content=JustifyContent.CENTER,
                 align_items=AlignItems.CENTER,
-                gap=20,
+                gap=35,
             )
         )
         
@@ -608,7 +608,7 @@ class VisualNovelState:
             btn = Button(
                 text=btn_text,
                 on_click=make_handler(i),
-                width=Unit.px(300),
+                width=Unit.px(325),
                 height=Unit.px(50),
                 bg_color=UIColor(*COLORS["bg_choice"]),
                 text_color=UIColor(*COLORS["text_primary"]),

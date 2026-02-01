@@ -29,9 +29,9 @@ CAMERA_ZOOM = 1.0
 DIALOGUE_TEXT_SPEED = 0.03
 DIALOGUE_BOX_HEIGHT = 60
 DIALOGUE_PADDING = 8
-DIALOGUE_MARGIN = 6
+DIALOGUE_MARGIN = 8
 DIALOGUE_BORDER_RADIUS = 25
-DIALOGUE_LINE_SPACING = 8  # Extra spacing between lines
+DIALOGUE_LINE_SPACING = 12  # Extra spacing between lines
 
 # Font sizes (smaller for pixel font)
 SPEAKER_NAME_SIZE = 14
@@ -94,8 +94,9 @@ DEFAULT_SCRIPT_PATH = f"{ASSET_PATH}/scripts/demo_full.dial"
 # Asset manifest
 ASSET_MANIFEST = {
     "sprites": {
-        "alice": f"{SPRITE_PATH}/female_character_sheet.png",
+        "abby": f"{SPRITE_PATH}/abby_running_sheet.png",
         "bob": f"{SPRITE_PATH}/female_character_test.png",
+        "chofer": f"{SPRITE_PATH}/male_conductor.png",
         "abby_walk": f"{SPRITE_PATH}/abby_walk.png",  # Player sprite (42x99, 4 frames)
         "abby_idle": f"{SPRITE_PATH}/abby_idle.png",  # Abby idle sprite (42x99, 4 frames)
         "abby_dialogue": f"{SPRITE_PATH}/abby_dialogue.png",  # Abby dialogue sprite (80x132, 2 frames, mask on frame 0)

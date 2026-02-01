@@ -70,14 +70,6 @@ Tomas: You'll learn to recognize them... and maybe, to take them off.
 [narrate]
 Tomas walks away, leaving you with his words...
 
-[pause 1.5]
-
-[think]
-That's it.
-Sent.
-Between what I feel...
-and what I dared to say.
-
 # ============================================
 # SCENE 4 - MOM'S MESSAGE
 # ============================================
@@ -117,7 +109,7 @@ but I don't need more pressure right now.
 [label after_message]
 
 [scene street]
-[bg barcelona_day]
+[bg train]
 [fade 1.0]
 
 [think]
@@ -133,16 +125,17 @@ and what I dared to say.
 # ============================================
 
 [scene crossroad]
-[bg crossroad_day]
+[bg train]
 [slide right 0.8]
 
-[enter stranger right]
+[enter chofer right]
+[enter abby_dialogue left]
 [pause 0.3]
 
-[bounce_start stranger 2.0]
+[bounce_start chofer 2.0]
 Stranger (nervous): Excuse me...
 Stranger: do you know how to get to the station?
-[bounce_stop stranger]
+[bounce_stop chofer]
 
 [think]
 Of course I know.
